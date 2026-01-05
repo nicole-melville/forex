@@ -2,6 +2,8 @@
 
 A modern, production-ready login application with live EUR/USD forex rates, built with React, TypeScript, and WebSocket integration.
 
+
+
 ## Features
 
 ### UX & Visual Polish
