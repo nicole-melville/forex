@@ -1,0 +1,91 @@
+.login-form {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-form__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-form__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.login-form__subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.login-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.login-form__error {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-error-light);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+.login-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-form__forgot {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s;
+  font-family: inherit;
+}
+
+.login-form__forgot:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.login-form__forgot:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+@media (max-width: 768px) {
+  .login-form {
+    max-width: none;
+  }
+
+  .login-form__title {
+    font-size: 1.5rem;
+  }
+}

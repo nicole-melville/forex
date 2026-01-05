@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "email": "demo@forextrade.com",
+      "password": "password123",
+      "token": "mock-jwt-token-demo-user-12345"
+    },
+    {
+      "email": "test@example.com",
+      "password": "test123",
+      "token": "mock-jwt-token-test-user-67890"
+    }
+  ]
+}

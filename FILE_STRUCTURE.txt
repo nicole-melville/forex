@@ -1,0 +1,177 @@
+ForexTrade - Complete File Structure
+=====================================
+
+forex-login-app/
+│
+├── Configuration Files
+│   ├── .env.example              # Environment variables template
+│   ├── .eslintrc.cjs             # ESLint configuration
+│   ├── .gitignore                # Git ignore rules
+│   ├── .prettierrc               # Prettier configuration
+│   ├── jest.config.js            # Jest test configuration
+│   ├── package.json              # Dependencies and scripts
+│   ├── tsconfig.json             # TypeScript configuration
+│   ├── tsconfig.node.json        # TypeScript config for Node.js
+│   └── vite.config.ts            # Vite build configuration
+│
+├── Documentation
+│   ├── README.md                 # Main documentation
+│   ├── QUICKSTART.md             # Quick start guide
+│   ├── DEVELOPER_NOTES.md        # Technical deep dive
+│   ├── COMPONENT_API.md          # Component API reference
+│   ├── PROJECT_SUMMARY.md        # Project overview
+│   └── FILE_STRUCTURE.txt        # This file
+│
+├── Entry Point
+│   └── index.html                # HTML entry point
+│
+├── Source Code (src/)
+│   │
+│   ├── Entry & Main App
+│   │   ├── main.tsx              # React entry point
+│   │   ├── App.tsx               # Main App component
+│   │   ├── App.css               # App styles
+│   │   ├── index.css             # Global CSS reset
+│   │   ├── vite-env.d.ts         # Vite type declarations
+│   │   └── setupTests.ts         # Test setup
+│   │
+│   ├── Components (components/)
+│   │   │
+│   │   ├── Shared Components (shared/)
+│   │   │   ├── Button/
+│   │   │   │   ├── Button.tsx
+│   │   │   │   └── Button.css
+│   │   │   ├── Card/
+│   │   │   │   ├── Card.tsx
+│   │   │   │   └── Card.css
+│   │   │   ├── Input/
+│   │   │   │   ├── Input.tsx
+│   │   │   │   └── Input.css
+│   │   │   ├── Modal/
+│   │   │   │   ├── Modal.tsx
+│   │   │   │   └── Modal.css
+│   │   │   └── Toast/
+│   │   │       ├── Toast.tsx
+│   │   │       └── Toast.css
+│   │   │
+│   │   ├── Feature Components
+│   │   │   ├── LoginForm/
+│   │   │   │   ├── LoginForm.tsx
+│   │   │   │   └── LoginForm.css
+│   │   │   ├── RateTicker/
+│   │   │   │   ├── RateTicker.tsx
+│   │   │   │   └── RateTicker.css
+│   │   │   └── ResetPasswordModal/
+│   │   │       ├── ResetPasswordModal.tsx
+│   │   │       └── ResetPasswordModal.css
+│   │
+│   ├── Custom Hooks (hooks/)
+│   │   ├── useForexRate.ts       # WebSocket forex data hook
+│   │   ├── useLoginForm.ts       # Form state & validation hook
+│   │   └── useToast.ts           # Toast notification hook
+│   │
+│   ├── Services (services/)
+│   │   └── api.ts                # HTTP API client
+│   │
+│   ├── Types (types/)
+│   │   └── index.ts              # TypeScript type definitions
+│   │
+│   ├── Utilities (utils/)
+│   │   ├── config.ts             # App configuration
+│   │   ├── constants.ts          # Constants & messages
+│   │   └── validators.ts         # Validation & formatting functions
+│   │
+│   └── Tests (__tests__/)
+│       ├── components/
+│       │   ├── LoginForm.test.tsx
+│       │   └── ResetPasswordModal.test.tsx
+│       └── hooks/
+│           ├── useForexRate.test.ts
+│           └── useLoginForm.test.ts
+│
+└── Build Output (generated)
+    └── dist/                     # Production build (after npm run build)
+        ├── assets/               # JS, CSS, and other assets
+        └── index.html            # Optimized HTML
+
+=====================================
+File Count Summary
+=====================================
+TypeScript/React files: 25
+CSS files: 10
+Test files: 4
+Configuration files: 9
+Documentation files: 6
+Total: 54+ files
+
+=====================================
+Component Hierarchy
+=====================================
+
+App
+├── Header
+│   └── Brand (logo + title)
+│
+├── Main
+│   ├── RateTicker
+│   │   ├── StatusBadge
+│   │   └── Sparkline (SVG)
+│   │
+│   └── LoginForm
+│       ├── Input (email)
+│       ├── Input (password)
+│       └── Button (submit)
+│
+├── ResetPasswordModal
+│   ├── Modal
+│   ├── Input (email)
+│   └── Button (submit + cancel)
+│
+├── ToastContainer
+│   └── Toast[] (multiple toasts)
+│
+└── Footer
+
+=====================================
+Data Flow
+=====================================
+
+WebSocket → useForexRate → RateTicker → Display
+
+User Input → useLoginForm → LoginForm → API → Response
+
+User Action → useToast → ToastContainer → Toast Display
+
+=====================================
+Key Directories Explained
+=====================================
+
+/src/components/shared/
+    Reusable UI components with no business logic.
+    Can be extracted to a design system.
+
+/src/components/[Feature]/
+    Feature-specific components with domain logic.
+    LoginForm, RateTicker, ResetPasswordModal.
+
+/src/hooks/
+    Custom React hooks for stateful logic.
+    Extracted for reusability and testing.
+
+/src/services/
+    External service clients (HTTP, WebSocket handled in hooks).
+    API client with error handling and timeout.
+
+/src/types/
+    Shared TypeScript type definitions.
+    Single source of truth for data structures.
+
+/src/utils/
+    Pure functions (validation, formatting, config).
+    No side effects, easily testable.
+
+/src/__tests__/
+    Test files mirroring src/ structure.
+    Component and hook tests.
+
+=====================================
